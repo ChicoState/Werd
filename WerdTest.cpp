@@ -19,3 +19,13 @@ TEST(WerdTest, smoke_test) {
   Werd game("Secret");
   ASSERT_EQ( true, game.guess("Secret") );
 }
+//empty word
+TEST(WerdTest, empty_word){
+	Werd game("");
+	ASSERT_EQ( true, game.guess("Secret"));
+}
+//empty guess
+TEST(WerdTest, empty_guess){
+	Werd game("secret");
+	ASSERT_EQ( true, game.guess(""));
+}
