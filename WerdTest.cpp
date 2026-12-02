@@ -14,8 +14,72 @@ class WerdTest : public ::testing::Test
 		virtual void TearDown(){} //clean up after each test, (before destructor)
 };
 
-// Example "smoke test" (can be deleted)
-TEST(WerdTest, smoke_test) {
+//guess stuff
+
+//simple guess right
+TEST(WerdTest, guess_right){ 
   Werd game("Secret");
-  ASSERT_EQ( true, game.guess("Secret") );
+  ASSERT_EQ(true, game.guess("Secret"));
 }
+
+//simple guess wrong
+TEST(WerdTest, guess_wrong){
+    Werd game("Becret");
+    ASSERT_EQ(false, game.guess("Secret"));
+}
+
+//wrong case guess
+TEST(WerdTest, guess_wrong_case){
+    Werd game("Secret");
+    ASSERT_EQ(false, game.guess("secret"));
+    ASSERT_EQ(false, game.guess("SECRET"));
+    ASSERT_EQ(false, game.guess("SeCrEt"));
+}
+
+TEST(WerdTest, guess_empty){
+    Werd game("Secret");
+    ASSERT_EQ(false, game.guess(""));
+    ASSERT_EQ(false, game.guess(" "));
+
+}
+
+TEST(WerdTest, guess_one_off){
+    Werd game("Secret");
+    ASSERT_EQ(false, game.guess("Secre"));
+    ASSERT_EQ(false, game.guess("Secrett"));
+    ASSERT_EQ(false, game.guess("Xecret"));
+    ASSERT_EQ(false, game.guess("Sec et"));
+}
+
+TEST(WerdTest, single_letter){
+    Werd game("Secret");
+    ASSERT_EQ(false, game.guess("X"));
+}
+
+//for distance stuff
+
+TEST(WerdTest, dist_same){
+    Werd game("Secret");
+    ASSERT_EQ(0, game.distance("Secret"));
+}
+
+TEST(WerdTest, dist_one_off){
+    Werd game("Secret");
+    ASSERT_EQ(1, game.distance("Secre"));
+    ASSERT_EQ(1, game.distance("ecret"));
+    ASSERT_EQ(1, game.distance("Secet"));
+}
+
+TEST(WerdTest, dist_all_off){
+	Werd game("Secret");
+    ASSERT_EQ(6, game.distance("XXXXXX"));
+}
+
+TEST(WerdTest, mixed_letters){
+	Werd game("Secret");
+	ASSERT_EQ(4, game.distance("terceS"));
+	ASSERT_EQ(6, game.distance("eSrcte"));
+}
+
+
+
